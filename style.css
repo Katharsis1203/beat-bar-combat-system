@@ -1,0 +1,118 @@
+:root{
+  --ink:#1f1b1a;
+  --paper:#f3eadc;
+  --edge:#c9b79e;
+  --enemy:#a64242;
+  --player:#2f6ea0;
+  --block:#3b7a57;
+  --breathe:#7962a8;
+  --empty:#e7dccb;
+  --hidden:#d8d1c6;
+  --accent:#946c3f;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background: radial-gradient(ellipse at top, #fff8f0, #efe2cf);
+  color:var(--ink);
+  font:16px/1.4 ui-serif, Georgia, "Times New Roman", serif;
+}
+
+.combat{
+  max-width:980px;
+  margin:24px auto;
+  padding:16px;
+  border:2px solid var(--edge);
+  background:var(--paper);
+  box-shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.top{
+  display:flex;
+  justify-content:center;
+  padding:8px 0 16px;
+  border-bottom:1px dashed var(--edge);
+}
+
+.enemy-card{
+  display:flex; gap:16px; align-items:center;
+}
+
+.enemy-card img{
+  width:140px; height:140px; object-fit:contain;
+  image-rendering: pixelated;
+  border:2px solid var(--edge);
+  background:#fffdf8;
+  padding:6px;
+}
+
+.enemy-meta h1{ margin:0 0 8px; font-size:22px;}
+.hp{ display:flex; align-items:center; gap:8px; }
+.hp label{ font-variant:small-caps; color:#644; }
+.hpbar{ width:220px; height:12px; background:#f1e6d6; border:1px solid var(--edge); }
+.hpfill{ height:100%; width:100%; background:linear-gradient(90deg, #d05555, #a64242); }
+#enemyHpText{ font-feature-settings:"tnum"; }
+
+.bars{
+  padding:16px 0;
+  display:flex; flex-direction:column; gap:16px;
+}
+
+.bar .bar-label{
+  font-variant:small-caps; color:#654; margin:0 0 6px 2px;
+}
+
+.cells{
+  display:grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap:6px;
+}
+
+.cell{
+  height:26px;
+  border:1px solid var(--edge);
+  background:var(--empty);
+  position:relative;
+}
+.cell .fill{
+  position:absolute; inset:0;
+  opacity:.95;
+}
+
+.enemy .cell.enemy-attack .fill{ background:var(--enemy);}
+.enemy .cell.enemy-heavy .fill{ background:linear-gradient(90deg,#a64242,#6e2b2b);}
+.enemy .cell.enemy-block .fill{ background:#7d2;}
+.enemy .cell.enemy-breathe .fill{ background:#b6a3e8; }
+
+.player .cell.player-attack .fill{ background:var(--player);}
+.player .cell.player-heavy .fill{ background:linear-gradient(90deg,#2f6ea0,#214c71);}
+.player .cell.player-block .fill{ background:var(--block);}
+.player .cell.player-breathe .fill{ background:var(--breathe);}
+
+.cell.hidden .fill{ background:var(--hidden); }
+
+.actions{
+  border-top:1px dashed var(--edge);
+  padding-top:12px;
+  display:flex; justify-content:space-between; gap:16px; align-items:flex-start;
+}
+.panel{ display:flex; gap:8px; flex-wrap:wrap; }
+.panel .act, #undoBtn, #clearBtn, #resolveBtn{
+  padding:8px 10px; border:1px solid var(--edge); background:#fffdf8; cursor:pointer;
+}
+.panel .act:hover, #undoBtn:hover, #clearBtn:hover, #resolveBtn:hover{
+  background:#fff6e8;
+}
+#resolveBtn.resolve{ border-color:var(--accent); color:#3a2; font-weight:600; }
+
+.status{ min-width:240px; }
+.status div{ margin:4px 0; }
+
+.log{ margin-top:16px; }
+.logbox{
+  height:160px; overflow:auto;
+  padding:8px; background:#fffdf8; border:1px solid var(--edge);
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space:pre-wrap;
+}

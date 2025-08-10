@@ -1,0 +1,9 @@
+{
+  "id": "princess",
+  "name": "High Elven Princess",
+  "hp": 40,
+  "speed": 10,
+  "image": "images/player.png",
+  "perks": [],
+  "notes": "MVP player data; extend later with perception, armor beats, etc."
+}

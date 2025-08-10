@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Beat-Bar Combat Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="combat">
+    <header class="top">
+      <div class="enemy-card">
+        <img id="enemyImg" alt="Enemy" />
+        <div class="enemy-meta">
+          <h1 id="enemyName">Enemy</h1>
+          <div class="hp">
+            <label>HP</label>
+            <div class="hpbar">
+              <div class="hpfill" id="enemyHpFill"></div>
+            </div>
+            <span id="enemyHpText"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="bars">
+      <div class="bar enemy">
+        <div class="bar-label">Enemy Beats</div>
+        <div class="cells" id="enemyBar"></div>
+      </div>
+
+      <div class="bar player">
+        <div class="bar-label">Your Beats</div>
+        <div class="cells" id="playerBar"></div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <div class="panel">
+        <button class="act" data-action="attack">Attack (3)</button>
+        <button class="act" data-action="heavy">Heavy (6)</button>
+        <button class="act" data-action="block">Block (2)</button>
+        <button class="act" data-action="breathe">Breathe (2)</button>
+        <span class="spacer"></span>
+        <button id="undoBtn">Undo</button>
+        <button id="clearBtn">Clear</button>
+        <button id="resolveBtn" class="resolve">Resolve Turn ▶</button>
+      </div>
+      <div class="status">
+        <div>Beats used: <span id="beatsUsed">0</span> / <span id="beatsMax">10</span></div>
+        <div>Queued actions: <span id="queueText">—</span></div>
+      </div>
+    </section>
+
+    <section class="log">
+      <h2>Combat Log</h2>
+      <div id="logBox" class="logbox"></div>
+    </section>
+  </main>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>

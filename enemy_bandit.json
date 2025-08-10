@@ -1,0 +1,10 @@
+{
+  "id": "bandit",
+  "name": "Highway Bandit",
+  "hp": 36,
+  "speed": 10,
+  "image": "images/bandit.png",
+  "ai": {
+    "pattern": ["attack3", "attack3", "block2", "attack3"]
+  }
+}
