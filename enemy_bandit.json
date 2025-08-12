@@ -4,7 +4,13 @@
   "hp": 36,
   "speed": 10,
   "image": "images/bandit.png",
+  "moves": {
+    "attack": { "cost": 3, "dmg": 6 },
+    "heavy":  { "cost": 6, "dmg": 12 },
+    "block":  { "cost": 2, "dmg": 0 },
+    "breathe":{ "cost": 2, "dmg": 0 }
+  },
   "ai": {
-    "pattern": ["attack3", "attack3", "block2", "attack3"]
+    "pattern": ["attack", "attack", "block", "attack"]
   }
 }
